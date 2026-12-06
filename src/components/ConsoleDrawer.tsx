@@ -111,7 +111,7 @@ export function ConsoleDrawer({
                     : 'text-on-surface-variant'
                 }`}
               >
-                Annuel (-20 %)
+                Annuel (12 mois)
               </button>
             </div>
           </div>
@@ -236,7 +236,7 @@ export function ConsoleDrawer({
             </div>
             {summary.annualSavings > 0 && (
               <div className="flex justify-between text-[10px] text-tertiary">
-                <span>Économie annuelle appliquée (-20 %)</span>
+                <span>Économie annuelle</span>
                 <span>-{formatEuroPrice(summary.annualSavings)} / an</span>
               </div>
             )}

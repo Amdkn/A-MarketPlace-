@@ -90,7 +90,7 @@ export function Header({ deployedCount, onOpenConsole, onOpenDemo }: HeaderProps
 
           <button
             type="button"
-            onClick={() => onOpenDemo('Professionnel')}
+            onClick={() => onOpenDemo('Pro')}
             aria-label="Profil opérateur et accès démo"
             className="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-high border border-primary/30 text-primary font-mono text-[11px] font-semibold hover:border-primary transition-colors cursor-pointer shrink-0"
             title="Espace Opérateur — Demander une démo"
@@ -131,7 +131,7 @@ export function Header({ deployedCount, onOpenConsole, onOpenDemo }: HeaderProps
               type="button"
               onClick={() => {
                 setMobileMenuOpen(false);
-                onOpenDemo('Professionnel');
+                onOpenDemo('Pro');
               }}
               className="flex-1 py-2 px-3 rounded bg-surface-container-high border border-outline-variant text-on-surface font-mono text-[11px] font-medium cursor-pointer"
             >

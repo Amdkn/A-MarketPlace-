@@ -72,7 +72,7 @@ export interface BlueprintSpec {
 }
 
 export interface PricingTier {
-  id: 'starter' | 'pro' | 'enterprise';
+  id: 'basic' | 'pro' | 'plus' | 'platform';
   code: string;
   name: string;
   monthlyPrice: number | null;
@@ -284,7 +284,7 @@ export const CONTROL_PLANE_DOMAINS: ControlPlaneDomain[] = [
         id: 'leg-3',
         agentName: 'Module Sign // Escrow Exécutif',
         role: 'Signature',
-        task: 'Validation double-clé requise pour engagement > 25 000 €',
+        task: 'Validation double-clé requise pour engagement > 25 000 $',
         statusLabel: 'En attente VP',
         accent: 'tertiary',
         moduleId: 'finance',
@@ -321,7 +321,7 @@ export const CONTROL_PLANE_DOMAINS: ControlPlaneDomain[] = [
         id: 'it-2',
         agentName: 'Module FinOps // Optimisation Cloud',
         role: 'Coûts AWS/GCP',
-        task: 'Réallocation des nœuds GPU inactifs : économie estimée 4 200 €/mois',
+        task: 'Réallocation des nœuds GPU inactifs : économie estimée 4 200 $/mois',
         statusLabel: 'Actif • 94 %',
         accent: 'primary',
         moduleId: 'product-it',
@@ -535,7 +535,7 @@ export const FAILURE_POINTS = [
 
 export const BEFORE_AFTER_ROWS = {
   before: [
-    { label: 'Prolifération SaaS (42 abonnements isolés)', metric: '18 400 €/mois perdus' },
+    { label: 'Prolifération SaaS (42 abonnements isolés)', metric: '18 400 $/mois perdus' },
     { label: 'Latence de changement de contexte', metric: '4,2 h / collaborateur / j' },
     { label: 'Gouvernance des déploiements IA', metric: 'Aucun garde-fou central' },
     { label: 'Rétention du savoir opérationnel', metric: 'Disparaît aux départs' },
@@ -629,64 +629,64 @@ export const ARCHITECTURE_LAYERS = [
 
 export const CAPABILITY_MARKETS = [
   {
-    code: '01 // TOPOLOGIE',
-    title: 'Architecture d’Entreprise',
+    code: 'MKT-01 // COMMERCE',
+    title: 'Commerce Marketplace',
     description:
-      'Topologies organisationnelles, espaces métier à la demande, cadres de gouvernance et chartes opérationnelles automatisées.',
-    cta: 'Structurer votre Espace',
+      'Exécution livrée, prouvée, sans recruter : campagnes de croissance et mises en conformité standardisées, facturées uniquement à la preuve validée.',
+    cta: 'Commander une exécution',
     accent: 'primary' as const,
+    targetDomain: 'gtm',
+    iconKey: 'chart' as const,
+  },
+  {
+    code: 'MKT-02 // ENTREPRISE',
+    title: 'Enterprise Marketplace',
+    description:
+      'Votre entreprise en boîte (E-Myth) : blueprint 10 couches, SOP automatisées et tableau de bord financier. En création clé en main, l’entreprise et son IP vous appartiennent.',
+    cta: 'Assembler votre entreprise',
+    accent: 'secondary' as const,
     targetDomain: 'finance',
     iconKey: 'building' as const,
   },
   {
-    code: '02 // WORKFORCE',
-    title: 'Agents IA & Équipes Humaines',
+    code: 'MKT-03 // AGENTS',
+    title: 'Agent & Capability Marketplace',
     description:
-      'Agents spécialistes autonomes, comités de supervision humaine, matrices de délégation et seuils d’escrow configurables.',
-    cta: 'Déployer vos Équipes',
-    accent: 'secondary' as const,
+      'Une équipe d’agents qui travaille dès aujourd’hui : exécutants, managers et un agent par département, mesurés au coût par résultat vérifié.',
+    cta: 'Déployer vos agents',
+    accent: 'tertiary' as const,
     targetDomain: 'talent',
     iconKey: 'users' as const,
   },
   {
-    code: '03 // SYNTHÈSE',
-    title: 'Usine Logicielle & Dev',
+    code: 'MKT-04 // INFRASTRUCTURE',
+    title: 'Infrastructure Marketplace',
     description:
-      'Agents d’ingénierie autonomes, revues PR automatisées, suites de tests sans régression et déploiements continus.',
-    cta: 'Construire & Livrer',
-    accent: 'tertiary' as const,
-    targetDomain: 'rd',
-    iconKey: 'code' as const,
-  },
-  {
-    code: '04 // MESH',
-    title: 'Intégrations & Infrastructure',
-    description:
-      'Bus cloud entreprise, ponts de réplication de bases, synchronisation vectorielle et tunnels privés chiffrés.',
-    cta: 'Tout Connecter',
+      'L’infrastructure IA souveraine, sans DevOps : hébergement, base de données, intégrations et modèles locaux avec bascule multi-fournisseurs.',
+    cta: 'Tout connecter',
     accent: 'primary' as const,
     targetDomain: 'it',
     iconKey: 'network' as const,
   },
   {
-    code: '05 // WORKFLOWS',
-    title: 'Opérations & Automatisation',
+    code: 'MKT-05 // SAVOIR & IP',
+    title: 'Knowledge & IP Marketplace',
     description:
-      'Procédures métier vérifiées (SOP), séquences de missions déterministes et auto-remédiation d’incidents.',
-    cta: 'Opérer & Automatiser',
+      'Votre savoir-faire devient un actif vendable : SOP, bases de connaissances et offres packagées, licenciées, génératrices de royalties.',
+    cta: 'Packager votre savoir',
     accent: 'secondary' as const,
-    targetDomain: 'logistics',
-    iconKey: 'workflow' as const,
+    targetDomain: 'rd',
+    iconKey: 'code' as const,
   },
   {
-    code: '06 // TÉLÉMÉTRIE',
-    title: 'Intelligence & Performance',
+    code: 'MKT-06 // CAPITAL & RÉSEAU',
+    title: 'Capital & Partnership Network',
     description:
-      'Prévision financière temps réel, synthèse de mémoire collective des agents et suivi précis du coût par résultat.',
-    cta: 'Mesurer & Optimiser',
+      'Les bons partenaires, le bon deal flow : mises en relation qualifiées et pipeline de partenariats géré, via des partenaires agréés pour le capital.',
+    cta: 'Rejoindre le réseau',
     accent: 'tertiary' as const,
-    targetDomain: 'gtm',
-    iconKey: 'chart' as const,
+    targetDomain: 'logistics',
+    iconKey: 'workflow' as const,
   },
 ];
 
@@ -760,7 +760,7 @@ modules_marketplace:
       - module_ref: "orion-gtm-ai"
         limite_debit: "100/min"
     connecteurs: ["hubspot", "stripe", "slack_alerts"]
-    seuil_escrow: "10 000 €" # Validation Humaine Obligatoire`,
+    seuil_escrow: "10 000 $" # Validation Humaine Obligatoire`,
   },
   {
     id: 'agency',
@@ -786,7 +786,7 @@ modules_marketplace:
       - module_ref: "kepler-billing"
         cycle: "jalons-automatises"
     connecteurs: ["notion", "figma_bridge", "stripe", "slack"]
-    seuil_escrow: "5 000 €" # Approbation Directeur de Clientèle`,
+    seuil_escrow: "5 000 $" # Approbation Directeur de Clientèle`,
   },
   {
     id: 'ecommerce',
@@ -812,7 +812,7 @@ modules_marketplace:
       - module_ref: "copilote-cx-247"
         langues: ["fr", "en", "de", "es"]
     connecteurs: ["shopify", "stripe", "zendesk", "postgres"]
-    seuil_escrow: "15 000 €" # Bon de Commande Fournisseur`,
+    seuil_escrow: "15 000 $" # Bon de Commande Fournisseur`,
   },
   {
     id: 'consulting',
@@ -845,98 +845,98 @@ modules_marketplace:
 export const DEPARTMENT_MODULES: MarketplaceModule[] = [
   {
     id: 'marketing',
-    name: 'Marketing & Croissance',
+    name: 'CAP-02 · Growth & Distribution',
     domainId: 'gtm',
     aiRatio: '85 % IA • 15 % HUM',
     description:
       'Boucles SEO autonomes, synthèse éditoriale, optimisation publicitaire multicanale et génération d’actifs de marque.',
     footerTag: '3 agents actifs',
     accent: 'primary',
-    monthlyPrice: 190,
+    monthlyPrice: 25,
     iconKey: 'campaign',
   },
   {
     id: 'sales',
-    name: 'Pipeline Commercial',
+    name: 'CAP-08 · Sales & Partnerships',
     domainId: 'gtm',
     aiRatio: '70 % IA • 30 % HUM',
     description:
       'Recherche comptes clés, agents de qualification, synchronisation CRM continue et scoring de probabilité de closing.',
     footerTag: '4 agents actifs',
     accent: 'secondary',
-    monthlyPrice: 240,
+    monthlyPrice: 25,
     iconKey: 'trending',
   },
   {
     id: 'finance',
-    name: 'Finance & Trésorerie',
+    name: 'CAP-07 · Finance & Capital',
     domainId: 'finance',
     aiRatio: '90 % IA • 10 % HUM',
     description:
       'Audit continu du grand livre, facturation clients/fournisseurs automatisée, prévision de trésorerie et détection d’anomalies.',
     footerTag: 'Kepler Core',
     accent: 'tertiary',
-    monthlyPrice: 290,
+    monthlyPrice: 25,
     iconKey: 'payments',
   },
   {
     id: 'hr',
-    name: 'Ressources Humaines',
+    name: 'CAP-03 · People & Talent',
     domainId: 'talent',
     aiRatio: '60 % IA • 40 % HUM',
     description:
       'Pré-sélection de profils, vérification technique, génération automatisée de contrats et parcours d’onboarding guidés.',
     footerTag: 'Talent Loop',
     accent: 'primary',
-    monthlyPrice: 160,
+    monthlyPrice: 25,
     iconKey: 'badge',
   },
   {
     id: 'legal',
-    name: 'Juridique & Conformité',
+    name: 'CAP-04 · Legal & Trust',
     domainId: 'legal',
     aiRatio: '80 % IA • 20 % HUM',
     description:
       'Collecte continue de preuves SOC2, scoring des risques fournisseurs, révision de contrats et coffre-fort NDA.',
     footerTag: 'Escrow Prêt',
     accent: 'secondary',
-    monthlyPrice: 260,
+    monthlyPrice: 25,
     iconKey: 'shield',
   },
   {
     id: 'operations',
-    name: 'Opérations & Supply',
+    name: 'CAP-06 · Operations & Delivery',
     domainId: 'logistics',
     aiRatio: '95 % IA • 05 % HUM',
     description:
       'Exécution SOP multi-plateformes, réapprovisionnement automatisé, vérification SLA partenaires et suivi logistique.',
     footerTag: 'Dispatch Net',
     accent: 'tertiary',
-    monthlyPrice: 220,
+    monthlyPrice: 25,
     iconKey: 'inventory',
   },
   {
     id: 'product-it',
-    name: 'Produit & IT Core',
+    name: 'CAP-05 · Tech & Intelligence',
     domainId: 'it',
     aiRatio: '80 % IA • 20 % HUM',
     description:
       'Triage autonome des tickets, génération de tests de reproduction, réduction des coûts AWS/GCP et documentation continue.',
     footerTag: 'Lien CI/CD',
     accent: 'primary',
-    monthlyPrice: 280,
+    monthlyPrice: 25,
     iconKey: 'terminal',
   },
   {
     id: 'support',
-    name: 'Succès Client',
+    name: 'CAP-01 · Product & IP',
     domainId: 'support',
     aiRatio: '85 % IA • 15 % HUM',
     description:
       'Copilote technique client 24/7, alertes précoces de risque de churn, parcours d’activation et escalades contextualisées.',
     footerTag: 'Support Mesh',
     accent: 'secondary',
-    monthlyPrice: 180,
+    monthlyPrice: 25,
     iconKey: 'forum',
   },
 ];
@@ -1039,7 +1039,7 @@ export const SPATIAL_TOWERS: SpatialTower[] = [
     elevated: true,
     humans: 16,
     agents: 42,
-    activeWorkflow: 'Validation Budgets > 10k € & Audit SOC2 Temps Réel',
+    activeWorkflow: 'Validation Budgets > 10k $ & Audit SOC2 Temps Réel',
     throughput: '100 % signatures vérifiées',
   },
   {
@@ -1057,63 +1057,76 @@ export const SPATIAL_TOWERS: SpatialTower[] = [
 
 export const PRICING_TIERS: PricingTier[] = [
   {
-    id: 'starter',
-    code: '01 // DÉCOUVRIR & BÂTIR',
-    name: 'Starter',
-    monthlyPrice: 490,
+    id: 'basic',
+    code: '01 // DÉMARRER',
+    name: 'Basic',
+    monthlyPrice: 25,
     priceSuffix: '/ mois',
-    description:
-      'Pour les fondateurs ambitieux et studios qui automatisent leur premier espace métier de bout en bout.',
+    description: 'Pour l’indépendant qui fait son premier pas : accès aux 6 offres et un premier résultat livré chaque mois.',
     accent: 'neutral',
-    ctaLabel: 'Déployer l’Espace Starter',
+    ctaLabel: 'Démarrer en Basic',
     features: [
-      { label: '1 Instance d’Espace Isolée', included: true },
-      { label: '3 Modèles de Départements Certifiés', included: true },
-      { label: '5 Agents IA Coordonnés Simultanés', included: true },
-      { label: '5 Connecteurs Bridge Standard', included: true },
-      { label: 'Moteur d’Exécution SOP Standard', included: true },
-      { label: 'Jumeau Spatial Campus Aspace', included: false },
+      { label: 'Accès aux 6 offres de la marketplace', included: true },
+      { label: '1 commande d’exécution standard / mois', included: true },
+      { label: '1 agent exécutant pré-configuré', included: true },
+      { label: '1 blueprint d’entreprise modèle à cloner', included: true },
+      { label: 'Tableau de bord Control Tower (lecture)', included: true },
+      { label: 'Agents par département & SLA 24 h', included: false },
     ],
   },
   {
     id: 'pro',
-    code: '02 // OPÉRER & SCALER',
-    name: 'Professionnel',
-    monthlyPrice: 1890,
+    code: '02 // DÉLÉGUER',
+    name: 'Pro',
+    monthlyPrice: 125,
     priceSuffix: '/ mois',
-    description:
-      'Pour les entreprises en forte croissance qui déploient plusieurs départements autonomes sur Aspace.',
+    description: 'Pour la petite entreprise qui délègue l’exécution : blueprint personnalisé, SOP automatisées, équipe d’agents supervisée.',
     featured: true,
-    badge: 'PLUS POPULAIRE // SCALE',
+    badge: 'LE PLUS CHOISI',
     accent: 'primary',
-    ctaLabel: 'Lancer le Cluster Pro',
+    ctaLabel: 'Passer en Pro',
     features: [
-      { label: '5 Instances d’Espaces Métier', included: true },
-      { label: 'Déploiements de Modules Illimités', included: true },
-      { label: '25 Agents IA Coordonnés Simultanés', included: true },
-      { label: 'Tous les 24+ Connecteurs Bridge Entreprise', included: true },
-      { label: 'Escrow Cryptographique & Validation Humaine', included: true },
-      { label: 'Campus Spatial 3D Aspace Inclus', included: true },
-      { label: 'SLA Prioritaire 99,9 % Disponibilité', included: true },
+      { label: '5 commandes d’exécution / mois · SLA 72 h', included: true },
+      { label: 'Blueprint personnalisé 10 couches', included: true },
+      { label: '5 SOP automatisées + dashboard finance', included: true },
+      { label: '3 agents exécutants + 1 agent manager', included: true },
+      { label: 'Base de données dédiée + 3 intégrations', included: true },
+      { label: '3 mises en relation qualifiées / trimestre', included: true },
     ],
   },
   {
-    id: 'enterprise',
-    code: '03 // ORCHESTRATION GLOBALE',
-    name: 'Entreprise Core',
-    monthlyPrice: null,
-    priceSuffix: '/ contrat sur mesure',
-    description:
-      'Pour les grands groupes exigeant un déploiement souverain, des connecteurs propriétaires et un SLA dédié.',
+    id: 'plus',
+    code: '03 // OPÉRER LES 8 DÉPARTEMENTS',
+    name: 'Plus · Souverain',
+    monthlyPrice: 625,
+    priceSuffix: '/ mois',
+    description: 'Pour l’entreprise qui veut ses 8 départements opérés, sur une infrastructure souveraine sans verrouillage.',
     accent: 'secondary',
-    ctaLabel: 'Parler aux Architectes',
+    ctaLabel: 'Opérer en Souverain',
     features: [
-      { label: 'Espaces Métier Illimités', included: true },
-      { label: 'Cluster Souverain Dédié (EU / US)', included: true },
-      { label: 'Connecteurs ERP & Données Propriétaires', included: true },
-      { label: 'VPC Dédié Certifié SOC2 Type II & RGPD', included: true },
-      { label: 'Jumeau Numérique Complet & Campus Spatial', included: true },
-      { label: 'Architecte Solutions Dédié 24/7', included: true },
+      { label: 'Jusqu’à 20 commandes / mois · SLA 24 h', included: true },
+      { label: '8 agents, un par département, certifiés', included: true },
+      { label: 'Parcours entreprise STG-01 → STG-04 accompagné', included: true },
+      { label: 'Infra souveraine : modèles locaux + bascule', included: true },
+      { label: 'Packaging IP complet + droit de revente', included: true },
+      { label: 'Pipeline de partenariats géré', included: true },
+    ],
+  },
+  {
+    id: 'platform',
+    code: '04 // CRÉER VOTRE PLATEFORME',
+    name: 'Platform Creation',
+    monthlyPrice: null,
+    priceSuffix: '/ sur devis',
+    description: 'Pour l’organisation qui veut sa propre plateforme ou une entreprise clé en main dont elle détient l’IP.',
+    accent: 'neutral',
+    ctaLabel: 'Demander un devis',
+    features: [
+      { label: 'Marketplace en marque blanche', included: true },
+      { label: 'Entreprise clé en main, IP transférée au client', included: true },
+      { label: 'Catalogue d’agents et de rôles propriétaire', included: true },
+      { label: 'Infrastructure dédiée', included: true },
+      { label: 'Programme partenaires / syndication', included: true },
     ],
   },
 ];

@@ -33,7 +33,7 @@ export default function App() {
   const [billingCycle, setBillingCycle] = useState<BillingCycle>('monthly');
   const [consoleOpen, setConsoleOpen] = useState<boolean>(false);
   const [demoModalOpen, setDemoModalOpen] = useState<boolean>(false);
-  const [demoPlan, setDemoPlan] = useState<string>('Professionnel');
+  const [demoPlan, setDemoPlan] = useState<string>('Pro');
 
   useEffect(() => {
     try {
@@ -53,13 +53,13 @@ export default function App() {
   };
 
   const handleOpenDemo = (plan?: string) => {
-    setDemoPlan(plan ?? 'Professionnel');
+    setDemoPlan(plan ?? 'Pro');
     setDemoModalOpen(true);
   };
 
   const handleSelectPlan = (tier: PricingTier) => {
-    if (tier.id === 'enterprise') {
-      handleOpenDemo('Entreprise Core');
+    if (tier.id === 'platform') {
+      handleOpenDemo('Platform Creation');
     } else {
       handleOpenDemo(tier.name);
     }

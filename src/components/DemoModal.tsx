@@ -13,7 +13,7 @@ export function DemoModal({ open, initialPlan, onClose }: DemoModalProps) {
     fullName: '',
     email: '',
     company: '',
-    plan: initialPlan || 'Professionnel',
+    plan: initialPlan || 'Pro',
     notes: '',
   });
   const [errors, setErrors] = useState<Partial<Record<keyof DemoFormInput, string>>>({});
@@ -21,7 +21,7 @@ export function DemoModal({ open, initialPlan, onClose }: DemoModalProps) {
 
   useEffect(() => {
     if (open) {
-      setForm((prev) => ({ ...prev, plan: initialPlan || 'Professionnel' }));
+      setForm((prev) => ({ ...prev, plan: initialPlan || 'Pro' }));
     }
   }, [open, initialPlan]);
 
@@ -197,9 +197,10 @@ export function DemoModal({ open, initialPlan, onClose }: DemoModalProps) {
                 onChange={(e) => setForm({ ...form, plan: e.target.value })}
                 className="w-full px-3 py-2 rounded bg-surface-container-lowest border border-outline-variant text-[13px] text-on-surface focus:outline-none focus:border-secondary"
               >
-                <option value="Starter">Starter (490 €/mois)</option>
-                <option value="Professionnel">Professionnel (1 890 €/mois)</option>
-                <option value="Entreprise Core">Entreprise Core (Sur mesure)</option>
+                <option value="Basic">Basic (25 $/mois)</option>
+                <option value="Pro">Pro (125 $/mois)</option>
+                <option value="Plus">Plus · Souverain (625 $/mois)</option>
+                <option value="Platform Creation">Platform Creation (sur devis)</option>
                 <option value="Architecture">Revue Architecture &amp; Connecteurs</option>
               </select>
             </div>
