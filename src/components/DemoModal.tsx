@@ -18,6 +18,9 @@ export function DemoModal({ open, initialPlan, onClose }: DemoModalProps) {
   });
   const [errors, setErrors] = useState<Partial<Record<keyof DemoFormInput, string>>>({});
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
+  const [website, setWebsite] = useState('');
 
   useEffect(() => {
     if (open) {
@@ -40,7 +43,7 @@ export function DemoModal({ open, initialPlan, onClose }: DemoModalProps) {
 
   if (!open) return null;
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const validation = validateDemoForm(form);
     if (!validation.valid) {
@@ -48,11 +51,31 @@ export function DemoModal({ open, initialPlan, onClose }: DemoModalProps) {
       return;
     }
     setErrors({});
-    setSubmittedRef(`DEMO-${Math.floor(10000 + Math.random() * 89999)}`);
+    setSendError(null);
+    setSending(true);
+    try {
+      // La confirmation n'apparaît que si la demande est réellement enregistrée.
+      const response = await fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...form, website }),
+      });
+      const payload = (await response.json().catch(() => null)) as { reference?: string } | null;
+      if (response.status === 201 && payload?.reference) {
+        setSubmittedRef(payload.reference);
+      } else {
+        setSendError('Votre demande n’a pas pu être enregistrée. Réessayez dans un instant.');
+      }
+    } catch {
+      setSendError('Connexion impossible. Votre demande n’a pas été envoyée.');
+    } finally {
+      setSending(false);
+    }
   };
 
   const handleClose = () => {
     setSubmittedRef(null);
+    setSendError(null);
     setErrors({});
     onClose();
   };
@@ -95,15 +118,14 @@ export function DemoModal({ open, initialPlan, onClose }: DemoModalProps) {
             </div>
             <div>
               <div className="font-mono text-[11px] text-primary uppercase">
-                DEMANDE CONFIRMÉE • {submittedRef}
+                DEMANDE ENREGISTRÉE • {submittedRef}
               </div>
               <h3 className="text-[20px] font-semibold text-on-surface mt-1">
                 Merci {form.fullName}
               </h3>
               <p className="text-[13px] leading-[20px] text-on-surface-variant mt-2">
-                Un architecte Aspace Marketplace vous contactera sous 2 heures ouvrées à{' '}
-                <strong className="text-on-surface">{form.email}</strong> pour préparer votre
-                démonstration ({form.plan || initialPlan}).
+                Votre demande ({form.plan || initialPlan}) est enregistrée. Nous vous répondons à{' '}
+                <strong className="text-on-surface">{form.email}</strong>.
               </p>
             </div>
             <button
@@ -116,6 +138,16 @@ export function DemoModal({ open, initialPlan, onClose }: DemoModalProps) {
           </div>
         ) : (
           <form onSubmit={handleSubmit} noValidate className="p-5 space-y-3.5">
+            <input
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              value={website}
+              onChange={(e) => setWebsite(e.target.value)}
+              className="hidden"
+            />
             <div>
               <label
                 htmlFor="demo-fullname"
@@ -232,11 +264,17 @@ export function DemoModal({ open, initialPlan, onClose }: DemoModalProps) {
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 rounded bg-primary text-on-primary font-mono text-[11px] font-semibold hover:bg-primary-fixed shadow-[0_0_16px_rgba(78,222,163,0.3)] cursor-pointer"
+                disabled={sending}
+                className="px-5 py-2 rounded bg-primary text-on-primary font-mono text-[11px] font-semibold hover:bg-primary-fixed shadow-[0_0_16px_rgba(78,222,163,0.3)] cursor-pointer disabled:opacity-60 disabled:cursor-wait"
               >
-                Confirmer la Demande →
+                {sending ? 'Envoi en cours…' : 'Envoyer la demande →'}
               </button>
             </div>
+            {sendError && (
+              <p role="alert" className="text-[12px] text-error">
+                {sendError}
+              </p>
+            )}
           </form>
         )}
       </div>
