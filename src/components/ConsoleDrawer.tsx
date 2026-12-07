@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CheckCircle2, Plus, Rocket, Trash2, X } from 'lucide-react';
+import { Plus, Rocket, Trash2, X } from 'lucide-react';
 import {
   DEPARTMENT_MODULES,
   type BillingCycle,
@@ -27,7 +27,6 @@ export function ConsoleDrawer({
   onClearModules,
   onOpenDemo,
 }: ConsoleDrawerProps) {
-  const [provisionedId, setProvisionedId] = useState<string | null>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -45,10 +44,10 @@ export function ConsoleDrawer({
   const summary = computeStackSummary(deployedModuleIds, DEPARTMENT_MODULES, billingCycle);
   const availableModules = DEPARTMENT_MODULES.filter((m) => !deployedModuleIds.includes(m.id));
 
+  // Aucun faux provisionnement : on ouvre la vraie création de compte de la plateforme.
   const handleProvision = () => {
     if (summary.modules.length === 0) return;
-    const ref = `ASP-${Math.floor(100000 + Math.random() * 899999)}`;
-    setProvisionedId(ref);
+    window.location.assign('/?auth');
   };
 
   return (
@@ -111,26 +110,10 @@ export function ConsoleDrawer({
                     : 'text-on-surface-variant'
                 }`}
               >
-                Annuel (-20 %)
+                Annuel (12 mois)
               </button>
             </div>
           </div>
-
-          {/* Provisioned confirmation banner */}
-          {provisionedId && (
-            <div className="p-3.5 rounded bg-primary/10 border border-primary/40 flex items-start gap-2.5">
-              <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-              <div className="text-[12px] leading-[18px]">
-                <div className="font-mono text-[11px] font-semibold text-primary">
-                  SANDBOX PROVISIONNÉ • {provisionedId}
-                </div>
-                <p className="text-on-surface mt-0.5">
-                  Votre espace de démonstration ({summary.modules.length} modules) est configuré.
-                  Réservez un passage en production avec nos architectes.
-                </p>
-              </div>
-            </div>
-          )}
 
           {/* Active Modules List */}
           <div>
@@ -143,7 +126,6 @@ export function ConsoleDrawer({
                   type="button"
                   onClick={() => {
                     onClearModules();
-                    setProvisionedId(null);
                   }}
                   className="font-mono text-[10px] text-error hover:underline cursor-pointer"
                 >
@@ -178,7 +160,6 @@ export function ConsoleDrawer({
                         type="button"
                         onClick={() => {
                           onToggleModule(mod.id);
-                          setProvisionedId(null);
                         }}
                         aria-label={`Retirer ${mod.name} de la console`}
                         className="p-1.5 rounded hover:bg-surface-container-high text-on-surface-variant hover:text-error transition-colors cursor-pointer"
@@ -205,7 +186,6 @@ export function ConsoleDrawer({
                     type="button"
                     onClick={() => {
                       onToggleModule(mod.id);
-                      setProvisionedId(null);
                     }}
                     className="p-2.5 rounded bg-surface-container border border-outline-variant hover:border-primary/40 flex items-center justify-between gap-2 text-left cursor-pointer transition-colors"
                   >
@@ -236,7 +216,7 @@ export function ConsoleDrawer({
             </div>
             {summary.annualSavings > 0 && (
               <div className="flex justify-between text-[10px] text-tertiary">
-                <span>Économie annuelle appliquée (-20 %)</span>
+                <span>Économie annuelle</span>
                 <span>-{formatEuroPrice(summary.annualSavings)} / an</span>
               </div>
             )}
@@ -250,7 +230,7 @@ export function ConsoleDrawer({
               className="py-2.5 px-3 rounded bg-primary text-on-primary font-mono text-[11px] font-semibold hover:bg-primary-fixed disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <Rocket className="w-3.5 h-3.5" />
-              <span>Provisionner Sandbox</span>
+              <span>Créer mon espace</span>
             </button>
             <button
               type="button"

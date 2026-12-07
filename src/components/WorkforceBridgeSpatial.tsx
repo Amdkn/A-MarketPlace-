@@ -68,7 +68,7 @@ export function WorkforceBridgeSpatial({ onOpenConsole }: WorkforceBridgeSpatial
     {
       label: 'VALIDATION HUMAINE',
       title: 'Signature Direction',
-      desc: 'Budget 50 000 € débloqué par passkey cryptographique.',
+      desc: 'Budget 50 000 $ débloqué par passkey cryptographique.',
       tone: 'primary' as const,
       progress: missionStage >= 1 ? 100 : 20,
       icon: <CheckCircle2 className="w-3.5 h-3.5" />,

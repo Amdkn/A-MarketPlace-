@@ -14,17 +14,17 @@ import {
   validateDemoForm,
 } from './marketplace';
 
-test('computePlanPrice applies 20% discount for annual billing and preserves custom tier', () => {
-  assert.equal(computePlanPrice(490, 'monthly'), 490);
-  assert.equal(computePlanPrice(490, 'annual'), 392);
-  assert.equal(computePlanPrice(1890, 'annual'), 1512);
+test('computePlanPrice bills annual as 12 months (Drive grid) and preserves custom tier', () => {
+  assert.equal(computePlanPrice(25, 'monthly'), 25);
+  assert.equal(computePlanPrice(25, 'annual'), 300);
+  assert.equal(computePlanPrice(125, 'annual'), 1500);
   assert.equal(computePlanPrice(null, 'annual'), null);
 });
 
 test('formatEuroPrice formats thousands with French spacing and custom label', () => {
-  assert.equal(formatEuroPrice(490), '490 €');
-  assert.equal(formatEuroPrice(1890), '1 890 €');
-  assert.equal(formatEuroPrice(null), 'Sur mesure');
+  assert.equal(formatEuroPrice(25), '25 $');
+  assert.equal(formatEuroPrice(1500), '1 500 $');
+  assert.equal(formatEuroPrice(null), 'Sur devis');
 });
 
 test('toggleModuleId adds and removes module ids without duplicates', () => {
@@ -39,16 +39,16 @@ test('mergeBlueprintModules unions blueprint modules without duplicating existin
   assert.deepEqual(merged, ['finance', 'hr', 'sales', 'marketing']);
 });
 
-test('computeStackSummary sums selected modules and calculates annual savings', () => {
+test('computeStackSummary sums selected modules at 25 $ each, no annual discount (Drive grid)', () => {
   const monthly = computeStackSummary(['finance', 'sales'], DEPARTMENT_MODULES, 'monthly');
   assert.equal(monthly.modules.length, 2);
-  assert.equal(monthly.monthlySubtotal, 530);
-  assert.equal(monthly.effectiveMonthlyTotal, 530);
+  assert.equal(monthly.monthlySubtotal, 50);
+  assert.equal(monthly.effectiveMonthlyTotal, 50);
   assert.equal(monthly.annualSavings, 0);
 
   const annual = computeStackSummary(['finance', 'sales'], DEPARTMENT_MODULES, 'annual');
-  assert.equal(annual.effectiveMonthlyTotal, 424);
-  assert.equal(annual.annualSavings, (530 - 424) * 12);
+  assert.equal(annual.effectiveMonthlyTotal, 50);
+  assert.equal(annual.annualSavings, 0);
 });
 
 test('validateDemoForm rejects empty and malformed inputs and accepts valid data', () => {
@@ -56,7 +56,7 @@ test('validateDemoForm rejects empty and malformed inputs and accepts valid data
     fullName: '',
     email: 'invalid-email',
     company: '',
-    plan: 'Professionnel',
+    plan: 'Pro',
     notes: '',
   });
   assert.equal(emptyRes.valid, false);
@@ -68,7 +68,7 @@ test('validateDemoForm rejects empty and malformed inputs and accepts valid data
     fullName: 'Camille Laurent',
     email: 'camille@atelier-nord.fr',
     company: 'Atelier Nord SAS',
-    plan: 'Professionnel',
+    plan: 'Pro',
     notes: 'Déploiement 5 espaces',
   });
   assert.equal(validRes.valid, true);

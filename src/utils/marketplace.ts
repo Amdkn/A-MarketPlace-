@@ -1,6 +1,6 @@
 import type { BillingCycle, MarketplaceModule } from '../data/marketplaceData';
 
-export const ANNUAL_DISCOUNT_RATE = 0.2;
+export const ANNUAL_DISCOUNT_RATE = 0; // grille Drive : annuel = 12 × mensuel
 
 export function computePlanPrice(
   monthlyPrice: number | null,
@@ -8,14 +8,14 @@ export function computePlanPrice(
 ): number | null {
   if (monthlyPrice === null) return null;
   if (cycle === 'annual') {
-    return Math.round(monthlyPrice * (1 - ANNUAL_DISCOUNT_RATE));
+    return monthlyPrice * 12;
   }
   return monthlyPrice;
 }
 
 export function formatEuroPrice(amount: number | null): string {
-  if (amount === null) return 'Sur mesure';
-  return `${amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} €`;
+  if (amount === null) return 'Sur devis';
+  return `${amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} $`;
 }
 
 export function toggleModuleId(currentIds: string[], moduleId: string): string[] {

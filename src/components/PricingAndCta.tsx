@@ -33,8 +33,6 @@ export function PricingAndCta({
   onOpenConsole,
   onOpenDemo,
 }: PricingAndCtaProps) {
-  const extraSpacePrice = computePlanPrice(250, billingCycle);
-  const extraClusterPrice = computePlanPrice(400, billingCycle);
 
   return (
     <>
@@ -83,14 +81,14 @@ export function PricingAndCta({
               >
                 <span>Annuel</span>
                 <span className="text-[10px] text-primary px-1.5 py-0.5 rounded bg-primary/10">
-                  -20 %
+                  12 mois
                 </span>
               </button>
             </div>
           </div>
 
           {/* 3 Tier Cards */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {PRICING_TIERS.map((tier) => {
               const effectivePrice = computePlanPrice(tier.monthlyPrice, billingCycle);
               const formattedPrice = formatEuroPrice(effectivePrice);
@@ -141,7 +139,7 @@ export function PricingAndCta({
                         {formattedPrice}
                       </span>
                       <span className="text-[12px] text-on-surface-variant">
-                        {tier.priceSuffix}
+                        {tier.monthlyPrice === null ? '' : billingCycle === 'annual' ? '/ an' : '/ mois'}
                       </span>
                     </div>
 
@@ -190,19 +188,16 @@ export function PricingAndCta({
             </div>
             <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] text-on-surface-variant tabular-nums">
               <span>
-                Espace supplémentaire :{' '}
-                <strong className="text-on-surface">{formatEuroPrice(extraSpacePrice)}/mois</strong>
+                Département supplémentaire :{' '}
+                <strong className="text-on-surface">{formatEuroPrice(25)}/mois</strong>
               </span>
               <span aria-hidden="true">•</span>
               <span>
-                Cluster (+10 agents) :{' '}
-                <strong className="text-on-surface">
-                  {formatEuroPrice(extraClusterPrice)}/mois
-                </strong>
+                Inférence, frais tiers, budget pub : <strong className="text-on-surface">au coût réel, affiché avant engagement</strong>
               </span>
               <span aria-hidden="true">•</span>
               <span>
-                Passerelle Connecteur Privé : <strong className="text-on-surface">À la demande</strong>
+                Garantie : <strong className="text-on-surface">pas de preuve validée, pas de facture</strong>
               </span>
             </div>
           </div>
@@ -247,7 +242,7 @@ export function PricingAndCta({
 
             <button
               type="button"
-              onClick={() => onOpenDemo('Entreprise Core')}
+              onClick={() => onOpenDemo('Platform Creation')}
               className="inline-flex items-center gap-2 px-5 py-3 rounded bg-surface-container-high border border-outline-variant hover:border-primary/50 text-on-surface font-mono text-[13px] font-semibold transition-all cursor-pointer"
             >
               <Headphones className="w-4 h-4 text-secondary" aria-hidden="true" />

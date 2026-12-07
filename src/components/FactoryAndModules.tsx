@@ -388,7 +388,7 @@ export function FactoryAndModules({
 
                   <div className="mt-4 pt-2.5 border-t border-outline-variant/30 flex justify-between items-center gap-2">
                     <span className="font-mono text-[10px] text-secondary">
-                      {mod.footerTag} · <span className="tabular-nums">{mod.monthlyPrice} €/m</span>
+                      {mod.footerTag} · <span className="tabular-nums">{mod.monthlyPrice} $/m</span>
                     </span>
                     <button
                       type="button"
